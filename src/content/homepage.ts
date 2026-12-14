@@ -44,31 +44,66 @@ export function formatUsd(amount: number) {
   }).format(amount);
 }
 
+export type FeaturedGuide = {
+  title: string;
+  series: string;
+  description: string;
+  priceUsd: number;
+  slug: string;
+  artwork: "routes" | "compliance" | "capital" | "efficiency";
+};
+
+// Featured details and current USD prices verified against the official eStore700 catalogue.
+export const featuredGuides: readonly FeaturedGuide[] = [
+  {
+    title: "The Global Logistics Framework",
+    series: "Global Logistics",
+    description:
+      "Master multi-modal corridor management, streamline customs and port operations, and control freight pipelines with copy-paste SOPs for end-to-end global sourcing.",
+    priceUsd: 54,
+    slug: "the-global-logistics-framework",
+    artwork: "routes",
+  },
+  {
+    title: "Export Compliance Guide",
+    series: "Export",
+    description:
+      "Implement AI-driven trade verification, automate documentation, and deploy regional cross-border architecture using copy-paste SOPs for regulatory screening and customs clearance.",
+    priceUsd: 59,
+    slug: "export-compliance-guide",
+    artwork: "compliance",
+  },
+  {
+    title: "The Trade Capital Architecture",
+    series: "Trade Finance",
+    description:
+      "Secure asset-backed trade finance, lock credit underwriting, and tap institutional liquidity pools using copy-paste SOPs for Letter of Credit locking and invoice factoring systems.",
+    priceUsd: 65,
+    slug: "the-trade-capital-architecture",
+    artwork: "capital",
+  },
+  {
+    title: "Strategic Cost-Reduction Framework",
+    series: "Cost-Reduction",
+    description:
+      "Copy-paste SOPs to slash supply chain costs, kill middlemen fees, and capture freight arbitrage margins.",
+    priceUsd: 59,
+    slug: "strategic-cost-reduction-framework",
+    artwork: "efficiency",
+  },
+];
+
 export const collections = [
-  {
-    name: "Essential",
-    mark: "I",
-    purpose: "Foundational trade knowledge for clear first decisions.",
-  },
-  {
-    name: "Premium",
-    mark: "II",
-    purpose: "Deeper professional resources for active commercial work.",
-  },
-  {
-    name: "Signature",
-    mark: "III",
-    purpose: "Advanced publications for complex international decisions.",
-  },
+  { name: "Essential", mark: "I" },
+  { name: "Premium", mark: "II" },
+  { name: "Signature", mark: "III" },
 ] as const;
 
 export const subjectAreas = [
-  "Export and Import",
-  "International Trade Documentation",
-  "Customs and Compliance",
+  "Export",
+  "Import",
+  "Global Logistics",
   "Trade Finance",
-  "Logistics and Supply Chain",
-  "International Market Research",
-  "Business Strategy",
-  "Commercial Risk Management",
+  "Cost-Reduction",
+  "Marine Security",
 ] as const;
