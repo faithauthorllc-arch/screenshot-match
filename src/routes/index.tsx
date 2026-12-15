@@ -53,7 +53,14 @@ function Homepage() {
             Get in touch <span aria-hidden="true">↗</span>
           </a>
 
-          <details className="mobile-menu">
+          <details
+            className="mobile-menu"
+            onClick={(event) => {
+              if (event.target instanceof HTMLAnchorElement) {
+                event.currentTarget.open = false;
+              }
+            }}
+          >
             <summary aria-label="Open navigation menu">
               <span className="menu-bars" aria-hidden="true"><i></i><i></i></span>
               <span className="menu-label">Menu</span>
@@ -215,7 +222,7 @@ function Homepage() {
           <div className="container">
             <div className="mentorship-intro">
               <div className="section-heading">
-                <p className="eyebrow eyebrow-light"><span></span> Private executive mentorship</p>
+                <p className="eyebrow eyebrow-light"><span></span> Private Executive Mentorship — Global Trade</p>
                 <h2 id="mentorship-title">Experience for<br className="desktop-break" /> the decisions ahead.</h2>
               </div>
               <div className="mentorship-copy">
@@ -254,6 +261,32 @@ function Homepage() {
               <span className="insights-index">EDITORIAL / 001</span>
               <p>This preview does not feature published articles yet. For current publications, explore the verified trade guide catalogue.</p>
               <a className="text-link" href={storeUrl} target="_blank" rel="noreferrer">Explore current guides <span aria-hidden="true">↗</span></a>
+            </div>
+          </div>
+        </section>
+
+        <section className="closing-cta" aria-labelledby="closing-cta-title">
+          <div className="container">
+            <div className="closing-heading">
+              <p className="eyebrow"><span></span> Your next informed step</p>
+              <h2 id="closing-cta-title">Explore what moves you forward.</h2>
+            </div>
+            <div className="closing-actions">
+              <a className="closing-action" href="#library">
+                <span className="closing-action-label">01 / READ</span>
+                <span className="closing-action-title">Explore trade guides</span>
+                <span className="closing-action-arrow" aria-hidden="true">↘</span>
+              </a>
+              <a className="closing-action" href="#subjects">
+                <span className="closing-action-label">02 / DISCOVER</span>
+                <span className="closing-action-title">Discover business resources</span>
+                <span className="closing-action-arrow" aria-hidden="true">↘</span>
+              </a>
+              <a className="closing-action" href="mailto:support@estore700.com?subject=Executive%20Mentorship%20Application">
+                <span className="closing-action-label">03 / APPLY</span>
+                <span className="closing-action-title">Apply for executive mentorship</span>
+                <span className="closing-action-arrow" aria-hidden="true">↗</span>
+              </a>
             </div>
           </div>
         </section>
